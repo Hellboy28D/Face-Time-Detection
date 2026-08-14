@@ -35,3 +35,20 @@ model.compile(optimizer='adam',
 
 # training the neural network
 history = model.fit(X_train_scaled, Y_train, validation_split=0.1, epochs=5)
+
+loss, accuracy = model.evaluate(X_test_scaled, Y_test)
+print('Test Accuracy = ', accuracy)
+
+h = history
+
+#plot the loss value
+plt.plot(h.history['loss'], label = 'train loss')
+plt.plot(h.history['val_loss'], label = 'validation loss')
+plt.legend()
+plt.show()
+
+#plot the accuracy value
+plt.plot(h.history['acc'], label = 'train accuracy')
+plt.plot(h.history['val_acc'], label = 'validation accuracy')
+plt.legend()
+plt.show()
